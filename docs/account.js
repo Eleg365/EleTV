@@ -3,7 +3,16 @@
 const el = id => document.getElementById(id);
 const status = el("status");
 const config = window.ELETV_CONFIG;
-const link = new URLSearchParams(location.hash.slice(1));
+let fragment = location.hash.slice(1);
+// Android builds before 0.7.42 URL-encode the entire fragment at once.
+if (fragment.startsWith("pair%3D") || fragment.startsWith("pair%3d")) {
+  try {
+    fragment = decodeURIComponent(fragment);
+  } catch {
+    fragment = "";
+  }
+}
+const link = new URLSearchParams(fragment);
 const pair = link.get("pair") || "";
 const approval = link.get("approval") || "";
 let createAccount = link.get("mode") === "create";
