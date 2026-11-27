@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<title>EleTV</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./config.js"></script>
+<script defer src="./account.js"></script>
+</head>
+<body>
+<main>
+  <div class="brand">EleTV</div>
+  <h1 id="title">Yhdistä televisio</h1>
+  <p id="pair-label" hidden>TV:n tunniste <strong id="pair-code"></strong></p>
+  <form id="credentials" method="post" hidden>
+    <label>Sähköposti<input id="email" type="email" autocomplete="email" maxlength="254" required></label>
+    <label>Salasana<input id="password" type="password" maxlength="72" required></label>
+    <button id="submit" type="submit">Kirjaudu sisään</button>
+    <button id="switch" type="button" class="plain">Luo tili</button>
+  </form>
+  <form id="verify" method="post" hidden>
+    <label>Sähköpostin vahvistuskoodi<input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" required></label>
+    <button type="submit">Vahvista sähköposti</button>
+    <button id="back" type="button" class="plain">Takaisin kirjautumiseen</button>
+  </form>
+  <form id="approve" method="post" hidden>
+    <p>Varmista, että tunniste vastaa televisiossa näkyvää tunnistetta.</p>
+    <button type="submit">Yhdistä televisio</button>
+  </form>
+  <p id="status" role="status"></p>
+</main>
+</body>
+</html>
