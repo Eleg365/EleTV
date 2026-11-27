@@ -112,7 +112,7 @@ if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(pair)
     }
     verificationEmail = email;
     el("title").textContent = "Vahvista sähköposti";
-    status.textContent = "Jos osoite on käytettävissä, saat sähköpostiin vahvistuskoodin.";
+    status.textContent = "Jos saat sähköpostiin vahvistuslinkin, avaa se, palaa tähän välilehteen ja paina Takaisin kirjautumiseen. Jos saat koodin, syötä se tähän.";
     show("verify");
     el("otp").focus();
   }, () => createAccount ? "Tilin luonti epäonnistui. Tarkista tiedot tai kokeile kirjautua."
