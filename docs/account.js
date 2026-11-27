@@ -124,8 +124,13 @@ if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(pair)
   }, () => "Vahvistuskoodi on virheellinen tai vanhentunut.");
 
   submit("approve", async () => {
-    await post("/functions/v1/eletv-account", { action: "approve", pair, approval },
-      { Authorization: "Bearer " + sessionToken });
+    const result = await post("/rest/v1/rpc/eletv_client_account", { action: "approve", pair, approval },
+      { apikey: config.publishableKey, Authorization: "Bearer " + sessionToken });
+    if (result.state !== "approved") {
+      const error = new Error("Approval denied");
+      error.http = result.state === "expired" ? 410 : 403;
+      throw error;
+    }
     sessionToken = "";
     history.replaceState(null, "", location.pathname);
     show("");
