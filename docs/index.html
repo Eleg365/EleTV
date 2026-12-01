@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src blob:; style-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'">
 <title>EleTV</title>
 <link rel="stylesheet" href="./style.css">
 <script defer src="./config.js"></script>
-<script defer src="./account.js?v=742"></script>
+<script defer src="./account.js?v=743"></script>
 </head>
 <body>
 <main>
@@ -29,6 +29,11 @@
   <form id="approve" method="post" hidden>
     <p>Varmista, että tunniste vastaa televisiossa näkyvää tunnistetta.</p>
     <button type="submit">Yhdistä televisio</button>
+  </form>
+  <form id="avatar" method="post" hidden>
+    <p>Valitse kuva puhelimestasi. Kuva rajataan neliöksi.</p>
+    <label>Profiilikuva<input id="avatar-file" type="file" accept="image/*" required></label>
+    <button type="submit">Tallenna profiilikuva</button>
   </form>
   <p id="status" role="status"></p>
 </main>
